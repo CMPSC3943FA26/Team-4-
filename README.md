@@ -23,3 +23,5 @@ A browser-based football trivia game where you identify players from their chron
 - HTML
 - CSS
 - JavaScript
+## Play Live
+[Play Guess the Player](https://cmpsc3943fa26.github.io/Team-4-/)
