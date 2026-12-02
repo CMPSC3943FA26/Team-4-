@@ -1,1 +1,581 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTP Ultimate</title>
+<link rel="stylesheet" href="style.css" data-gtp-style>
+</head>
+<body>
+
+<section id="landing" class="landing">
+    <div class="stadium" aria-hidden="true">
+        <div class="beam b1"></div>
+        <div class="beam b2"></div>
+        <div class="field"></div>
+        <div class="orbit"></div>
+        <div class="ball">⚽</div>
+    </div>
+
+    <div class="landingContent">
+        <div class="launchBrand">GTP / ULTIMATE</div>
+        <div class="launchKicker">THE FOOTBALL CHALLENGE</div>
+
+        <h1>GUESS THE<br>
+            <em>PLAYER.</em>
+        </h1>
+
+        <p>Every club tells a story. Can you name the legend?</p>
+
+        <div class="launchOptions">
+            <button id="onlinePlay" type="button" aria-pressed="false">
+                <span>◎</span>
+                <b>ONLINE PLAY</b>
+                <small>Live player photos</small>
+                <i>→</i>
+            </button>
+
+            <button id="offlinePlay" type="button" aria-pressed="false">
+                <span>⚡</span>
+                <b>OFFLINE PLAY</b>
+                <small>Play without internet</small>
+                <i>→</i>
+            </button>
+        </div>
+    </div>
+
+    <div class="launchFooter">
+        FOOTBALL TRIVIA <span>•</span> ULTIMATE EDITION
+    </div>
+</section>
+
+<section id="offlineScreen" class="offlineScreen" hidden>
+    <div class="offlineCard">
+        <div class="eyebrow">GTP ULTIMATE / OFFLINE CENTRE</div>
+
+        <h1>Offline <em style="color:#c9ff39">Play.</em></h1>
+
+        <p class="muted">
+            Take the football challenge anywhere. Download photos once while connected to the internet, or play immediately without them.
+        </p>
+
+        <div id="offlineCount" role="status"></div>
+
+        <progress id="offlineProgress" value="0" max="35"></progress>
+
+        <div class="tip" id="packPanel">
+            <strong>OFFLINE PHOTO PACK</strong>
+
+            <p id="packStatus" aria-live="polite">
+                Download player photos once while connected to the internet.
+            </p>
+
+            <button id="packBtn">Prepare offline game</button>
+
+            <p>
+                <small>Exports a new HTML file containing downloaded pictures and credits.</small>
+            </p>
+        </div>
+
+        <button id="offlineContinue">Play offline →</button>
+        <button id="offlineBack" class="ghost">← Back to home</button>
+    </div>
+</section>
+
+<section id="friends" class="offlineScreen" hidden>
+    <div class="offlineCard" style="width:100%;max-width:800px">
+        <div class="eyebrow">GTP / SEASON 13</div>
+
+        <h1>Friends <em style="color:#c9ff39">Arena.</em></h1>
+
+        <p id="fstatus" role="status">
+            Challenge a friend with a private room code.
+        </p>
+
+        <div id="fmenu">
+            <label>
+                Nickname
+                <input id="fname" maxlength="24" placeholder="Football fan">
+            </label>
+
+            <label>
+                Difficulty
+                <select id="flevel">
+                    <option value="mixed">Mixed</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </label>
+
+            <button id="fcreate">Create private room</button>
+
+            <label>
+                Friend's room code
+                <input id="fcode" maxlength="16" placeholder="GTP-XXXXXX">
+            </label>
+
+            <button id="fjoin">Join private room</button>
+            <button id="fsolo" class="ghost">
+                Solo play / personal records
+            </button>
+        </div>
+
+        <div id="flobby" hidden>
+            <h2 id="froom"></h2>
+            <button id="fcopy" class="ghost">Copy room code</button>
+            <p id="fplayers"></p>
+            <button id="fstart" disabled>Start match</button>
+        </div>
+
+        <button id="fback" class="ghost">
+            ← Back to home / leave room
+        </button>
+    </div>
+</section>
+
+<div class="shell" id="friendShell" hidden>
+
+    <nav>
+        <div class="brand">GTP<em> / ULT</em></div>
+        <button id="friendHome">⌂ &nbsp; Home</button>
+        <small>SEASON 13.1</small>
+    </nav>
+
+    <main>
+        <header>
+            <div class="eyebrow">
+                ULTIMATE FOOTBALL / MATCH CENTRE
+            </div>
+            <small>● PRIVATE MATCH</small>
+        </header>
+
+        <div class="layout">
+            <div>
+                <section id="fmatch" class="panel" hidden>
+
+                    <div class="scoreboard">
+                        <div class="stat">
+                            <small>MATCH</small>
+                            <span id="fround"></span>
+                        </div>
+
+                        <div class="stat">
+                            <small>CLOCK</small>
+                            <span id="fclock"></span>
+                        </div>
+
+                        <div class="stat">
+                            <small>OPPONENT</small>
+                            <span id="fopponent"></span>
+                        </div>
+
+                        <div class="stat">
+                            <small>YOUR POINTS</small>
+                            <strong id="fscore"></strong>
+                        </div>
+                    </div>
+
+                    <div class="progress">
+                        <div id="fprogress"></div>
+                    </div>
+
+                    <div class="matchgrid">
+                        <div class="playercard" id="fcard">
+
+                            <div class="eyebrow">MYSTERY XI</div>
+
+                            <svg viewBox="0 0 150 150">
+                                <circle cx="75" cy="42" r="27"
+                                    fill="#9bb9ff" opacity=".65"/>
+
+                                <path d="M22 138V112Q22 76 75 76Q128 76 128 112V138Z"
+                                    fill="#9bb9ff" opacity=".65"/>
+
+                                <text x="75" y="122"
+                                    text-anchor="middle"
+                                    fill="#080d20"
+                                    font-size="48"
+                                    font-weight="900">?</text>
+                            </svg>
+
+                            <img id="fphoto" hidden alt=""
+                                referrerpolicy="no-referrer">
+
+                            <a id="fcredit" hidden target="_blank"
+                                rel="noopener noreferrer">
+                                Photo source &amp; credits ↗
+                            </a>
+
+                            <p id="fphotoStatus" hidden role="status"
+                                style="font-size:12px;color:#b8d0ff">
+                            </p>
+
+                            <h2 id="fheading">Mystery player</h2>
+                            <small id="fdifficulty"></small>
+                        </div>
+
+                        <div>
+                            <div class="eyebrow">TRANSFER HISTORY</div>
+                            <h2>Career timeline</h2>
+                            <ol id="fclubs"></ol>
+                            <p id="fextra" class="muted"></p>
+                        </div>
+                    </div>
+
+                    <section aria-label="Choose the player">
+                        <h2 class="choice-title">
+                            Choose the correct player
+                        </h2>
+
+                        <div id="fchoices" role="group"
+                            aria-label="Player options">
+                        </div>
+                    </section>
+
+                    <p id="fresult" role="status" aria-live="polite"></p>
+
+                    <button id="frematch" hidden>Rematch</button>
+                    <button id="fquit" class="ghost">
+                        Leave private match
+                    </button>
+                </section>
+            </div>
+
+            <aside class="panel side">
+                <div class="eyebrow">02 / FRIENDS ARENA</div>
+                <h2>Live scoreboard</h2>
+                <p id="fscores"></p>
+
+                <div class="tip">
+                    <strong>PRIVATE MATCH</strong>
+                    <p>
+                        One answer per round. Correct answers earn
+                        100 points plus a speed bonus of up to 50.
+                    </p>
+                </div>
+            </aside>
+        </div>
+
+        <footer>GTP ULTIMATE • FOOTBALL TRIVIA</footer>
+    </main>
+</div>
+
+<div class="shell" id="matchShell" hidden>
+
+    <nav>
+        <div class="brand">GTP<em> / ULT</em></div>
+        <button id="navHome">⌂ &nbsp; Home</button>
+        <button id="navLeaders">▤ &nbsp; Leaderboard</button>
+        <small>SEASON 13</small>
+    </nav>
+
+    <main>
+        <header>
+            <div class="eyebrow">
+                ULTIMATE FOOTBALL / MATCH CENTRE
+            </div>
+            <small>● BROWSER PLAY</small>
+        </header>
+
+        <div class="hero" id="hero">
+            <div>
+                <div class="eyebrow">
+                    FOOTBALL TRIVIA • SEASON 13
+                </div>
+
+                <h1>Guess the<br>
+                    <em>Player.</em>
+                </h1>
+
+                <p class="muted">
+                    Every club tells a story. Can you name the legend?
+                </p>
+            </div>
+
+            <svg class="pitch" viewBox="0 0 260 170"
+                fill="none" stroke="#b8d0ff" stroke-width="2">
+
+                <rect x="5" y="5" width="250" height="160" rx="4"/>
+
+                <path d="M130 5V165 M5 45H50V125H5 M255 45H210V125H255 M5 65H22V105H5 M255 65H238V105H255"/>
+
+                <circle cx="130" cy="85" r="30"/>
+                <circle cx="130" cy="85" r="3" fill="#c9ff39"/>
+                <circle cx="65" cy="85" r="3"/>
+                <circle cx="195" cy="85" r="3"/>
+            </svg>
+        </div>
+
+        <div class="layout">
+            <div>
+                <section id="home" class="panel">
+
+                    <div class="eyebrow">01 / KICK OFF</div>
+                    <h2>Match setup</h2>
+
+                    <p id="connectionNote" class="connection-note"
+                        role="status">
+                        Select Online or Offline to continue.
+                    </p>
+
+                    <div id="challengeSetup" hidden>
+
+                        <h2>Choose your challenge</h2>
+
+                        <label>
+                            YOUR NICKNAME
+                            <input id="nick" maxlength="24"
+                                placeholder="Football fan">
+                        </label>
+
+                        <fieldset class="difficultyPicker">
+
+                            <legend>01 / Select difficulty</legend>
+
+                            <div class="difficultyGrid">
+
+                                <label>
+                                    <input type="radio" name="level"
+                                        value="easy">
+                                    <span>
+                                        <b>Easy</b>
+                                        Full career · famous stars
+                                    </span>
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="level"
+                                        value="medium">
+                                    <span>
+                                        <b>Medium</b>
+                                        Half career · tougher names
+                                    </span>
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="level"
+                                        value="hard">
+                                    <span>
+                                        <b>Hard</b>
+                                        One club · tricky players
+                                    </span>
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="level"
+                                        value="mixed" checked>
+                                    <span>
+                                        <b>Mixed</b>
+                                        Easy to hard
+                                    </span>
+                                </label>
+
+                            </div>
+
+                            <p id="levelNote" class="muted"
+                                aria-live="polite">
+                            </p>
+
+                        </fieldset>
+
+                        <h2>02 / Select game mode</h2>
+
+                        <div class="modes">
+
+                            <button data-mode="classic">
+                                <span class="modeicon">🏆</span>
+                                Classic
+                                <small>10 rounds · 4 lives</small>
+                            </button>
+
+                            <button data-mode="time">
+                                <span class="modeicon">⚡</span>
+                                Time Attack
+                                <small>60 seconds · race for points</small>
+                            </button>
+
+                            <button data-mode="survival">
+                                <span class="modeicon">🔥</span>
+                                Survival
+                                <small>3 lives · play through the pool</small>
+                            </button>
+
+                            <button data-mode="duel">
+                                <span class="modeicon">⚔</span>
+                                Local 1 vs 1
+                                <small>Same 10 players · take turns</small>
+                            </button>
+
+                            <button data-mode="daily">
+                                <span class="modeicon">◷</span>
+                                Daily Challenge
+                                <small>Same lineup for everyone today</small>
+                            </button>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section id="game" class="panel" hidden>
+
+                    <div class="scoreboard">
+
+                        <div class="stat">
+                            <small>MATCH</small>
+                            <span id="round"></span>
+                        </div>
+
+                        <div class="stat">
+                            <small>CLOCK</small>
+                            <span id="timer"></span>
+                        </div>
+
+                        <div class="stat">
+                            <small>LIVES</small>
+                            <span id="lives"></span>
+                        </div>
+
+                        <div class="stat">
+                            <small>POINTS</small>
+                            <strong id="score"></strong>
+                        </div>
+
+                    </div>
+
+                    <div class="progress">
+                        <div id="progress"></div>
+                    </div>
+
+                    <div class="matchgrid">
+
+                        <div class="playercard" id="playercard">
+
+                            <div class="eyebrow">MYSTERY XI</div>
+
+                            <svg viewBox="0 0 150 150">
+
+                                <circle cx="75" cy="42" r="27"
+                                    fill="#9bb9ff" opacity=".65"/>
+
+                                <path d="M22 138V112Q22 76 75 76Q128 76 128 112V138Z"
+                                    fill="#9bb9ff" opacity=".65"/>
+
+                                <text x="75" y="122"
+                                    text-anchor="middle"
+                                    fill="#080d20"
+                                    font-size="48"
+                                    font-weight="900">?</text>
+
+                            </svg>
+
+                            <img id="portrait" hidden alt=""
+                                referrerpolicy="no-referrer">
+
+                            <a id="photoCredit" hidden target="_blank"
+                                rel="noopener noreferrer">
+                                Photo source &amp; credits ↗
+                            </a>
+
+                            <p id="photoStatus" hidden role="status"
+                                style="font-size:12px;color:#b8d0ff">
+                            </p>
+
+                            <h2 id="heading">Mystery player</h2>
+                            <small id="difficulty"></small>
+
+                        </div>
+
+                        <div>
+                            <div class="eyebrow">TRANSFER HISTORY</div>
+                            <h2>Career timeline</h2>
+                            <ol id="clubs"></ol>
+                            <p id="extra" class="muted"></p>
+                        </div>
+
+                    </div>
+
+                    <section aria-label="Choose the player">
+
+                        <h2 class="choice-title">
+                            Choose the correct player
+                        </h2>
+
+                        <div id="choices" role="group"
+                            aria-label="Player options">
+                        </div>
+
+                    </section>
+
+                    <div class="bar actions">
+                        <button id="hint" class="ghost">
+                            💡 Hint −20 pts
+                        </button>
+
+                        <button id="skip" class="ghost">
+                            Reveal answer
+                        </button>
+                    </div>
+
+                    <p id="feedback" role="status" aria-live="polite"></p>
+
+                    <button id="next" hidden>Next player →</button>
+
+                    <button id="quit" class="ghost">Back to menu</button>
+
+                </section>
+
+                <section id="finish" class="panel" hidden>
+
+                    <div class="cup">🏆</div>
+                    <div class="eyebrow">FULL TIME</div>
+
+                    <h2 id="result"></h2>
+                    <p id="summary"></p>
+
+                    <button id="again">Play again</button>
+
+                </section>
+            </div>
+
+            <aside class="panel side" id="leaderPanel">
+
+                <div class="eyebrow">02 / HALL OF FAME</div>
+                <h2>Leaderboard</h2>
+
+                <select id="filter" aria-label="Leaderboard mode">
+                    <option value="classic">Classic</option>
+                    <option value="time">Time attack</option>
+                    <option value="survival">Survival</option>
+                    <option value="daily">Daily</option>
+                    <option value="duel">Local duel</option>
+                </select>
+
+                <p class="muted">Best scores on this browser</p>
+
+                <ol id="leaders"></ol>
+
+                <div class="tip">
+                    <strong>PRO TIP</strong>
+
+                    <p>
+                        Guess without hints for 100 points.
+                        Three correct answers in a row earn
+                        a 50-point bonus.
+                    </p>
+                </div>
+
+            </aside>
+        </div>
+
+        <footer>GTP ULTIMATE • FOOTBALL TRIVIA</footer>
+
+    </main>
+</div>
+
+<script src="assets/embedded-assets.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
