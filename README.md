@@ -32,3 +32,5 @@ HTML, CSS and vanilla JavaScript. Private rooms require internet access and Peer
 
 ## Presentation
 HTML defines the interface; CSS controls appearance; JavaScript handles behavior and game state. Multiplayer uses peer-to-peer connections with the host controlling match progression. Local storage saves local leaderboard data. No custom backend or account system is included.
+
+
